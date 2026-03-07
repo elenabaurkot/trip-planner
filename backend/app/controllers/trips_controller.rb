@@ -7,8 +7,8 @@ class TripsController < ApplicationController
       return render json: { error: "OPENAI_API_KEY is not configured" }, status: :unprocessable_entity
     end
 
-    prompt_id = ENV.fetch("OPENAI_PROMPT_ID", "pmpt_69a4beaf1b5481979d581557cdf21bd90bcf6848a0c310a9")
-    prompt_version = ENV.fetch("OPENAI_PROMPT_VERSION", "6")
+    prompt_id = ENV.fetch("OPENAI_PROMPT_ID")
+    prompt_version = ENV.fetch("OPENAI_PROMPT_VERSION")
 
     client = OpenAI::Client.new(api_key: api_key)
     response = client.responses.create(
